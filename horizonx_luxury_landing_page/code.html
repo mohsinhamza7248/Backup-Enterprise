@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HORIZONX | Luxury Footwear</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .glass-card {
+            background: rgba(17, 17, 17, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-border-blue:hover {
+            border-color: #00E5FF;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+        .gold-glow:hover {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        .wood-divider {
+            height: 1px;
+            background: #574500; /* Walnut Wood hex equivalent from tertiary-fixed-variant */
+            width: 100%;
+            opacity: 0.3;
+        }
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-reveal {
+            animation: fade-in-up 0.8s ease-out forwards;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #e2e2e2;
+            overflow-x: hidden;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#9cf0ff",
+                    "surface-container-high": "#282a2b",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-error": "#690005",
+                    "on-tertiary": "#3c2f00",
+                    "on-primary-fixed": "#1c1b1b",
+                    "on-primary": "#313030",
+                    "surface-tint": "#c9c6c5",
+                    "outline": "#8e9192",
+                    "inverse-on-surface": "#2f3131",
+                    "tertiary-container": "#0e0900",
+                    "on-surface": "#e2e2e2",
+                    "surface-dim": "#121414",
+                    "background": "#121414",
+                    "surface-container-highest": "#333535",
+                    "on-tertiary-container": "#947600",
+                    "on-secondary": "#00363d",
+                    "primary-container": "#0a0a0a",
+                    "inverse-primary": "#5f5e5e",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#c4c7c7",
+                    "on-error-container": "#ffdad6",
+                    "tertiary": "#e9c349",
+                    "on-primary-container": "#7b7979",
+                    "secondary": "#bdf4ff",
+                    "surface-container-low": "#1a1c1c",
+                    "inverse-surface": "#e2e2e2",
+                    "secondary-fixed-dim": "#00daf3",
+                    "on-secondary-fixed": "#001f24",
+                    "surface-container-lowest": "#0c0f0f",
+                    "error-container": "#93000a",
+                    "surface-bright": "#38393a",
+                    "primary-fixed": "#e5e2e1",
+                    "on-primary-fixed-variant": "#474646",
+                    "on-secondary-fixed-variant": "#004f58",
+                    "surface-variant": "#333535",
+                    "primary": "#c9c6c5",
+                    "on-background": "#e2e2e2",
+                    "secondary-container": "#00e3fd",
+                    "surface": "#121414",
+                    "on-secondary-container": "#00616d",
+                    "tertiary-fixed": "#ffe088",
+                    "primary-fixed-dim": "#c9c6c5",
+                    "outline-variant": "#444748",
+                    "surface-container": "#1e2020"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "margin-desktop": "80px",
+                    "margin-mobile": "20px",
+                    "margin-tablet": "40px",
+                    "container-max": "1440px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Playfair Display"],
+                    "button": ["Inter"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "600"}],
+                    "button": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-primary-container">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-margin-desktop py-4 shadow-[0_0_15px_rgba(0,229,255,0.1)]">
+<div class="font-headline-md text-headline-md tracking-tighter text-on-surface">HORIZONX</div>
+<div class="hidden md:flex gap-10">
+<a class="font-label-caps text-label-caps text-tertiary relative after:content-[''] after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-tertiary after:rounded-full" href="#">Collections</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">Best Sellers</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">Why Us</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">Story</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" href="#">Reviews</a>
+</div>
+<button class="bg-tertiary text-on-tertiary-fixed px-6 py-2 font-button text-button uppercase scale-95 active:scale-90 transition-transform">Shop Now</button>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-black/60 z-10"></div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-[10s] hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdfSCCac8u0XDPhLGqO7QlyqIS-JtoppG-rEqSs1b6aH-1rfwSnM12snVuddL88lmnsQ_9WgpOFaJwAOsEPsV2hbrEnd9jlpqKhiluszdw3JEEh9FNCmRvQPOg1NgTsIWHZw_Cz01Jx5cfVhh9wLCG53elZXCkrf1X9eqBzQv01MnDSxIUiEq4PkhfK3xwcsTuYlrRvIq1uWXmz324J99PLKWmTMxOCBsNZ08ey8w7-_QVdBeRQgs5mKWDZTimn152RgSCGatFzcA');"></div>
+</div>
+<div class="relative z-20 text-center px-margin-mobile md:px-margin-desktop animate-reveal">
+<img alt="HorizonX" class="w-32 h-32 mx-auto mb-8 drop-shadow-[0_0_30px_rgba(0,229,255,0.6)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcpOWrYJP9I4B_EZabtczX8oUhfhRdsEewH8ZIJlYmuiT0ylFDCpKN0ther4VbANlgjDxhSJ8EqbrQwppOu_SELsUtVSb25PDSzMi0kNPGnbNcGC5DgZ_E5pabIj9kSFmN996QLPVX5Ea2OV2_pEtNGSTfH0XDE9DwUlCf1LKULTMWm3rr8W1n_FRuxIDD1vSCD3_kvJFWKCYOmCJ17Q21Y-swuewiIxXgXazEakCfAJpvalSc2rhKyqnPtwPqPoaMxLVfVU9pQ84"/>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-6 max-w-4xl mx-auto leading-tight">
+                Step Into Elegance.<br/>Walk With Confidence.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">
+                Experience the fusion of futuristic design and timeless craftsmanship. Curated footwear for the modern visionary.
+            </p>
+<div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+<button class="bg-tertiary text-on-tertiary-fixed px-10 py-4 font-button text-button uppercase gold-glow transition-all duration-300">
+                    Shop Collection
+                </button>
+<button class="glass-card text-on-surface border border-secondary-fixed-dim/30 px-10 py-4 font-button text-button uppercase hover:bg-secondary-fixed-dim/10 transition-all duration-300">
+                    Amazon &amp; Flipkart
+                </button>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-on-surface-variant animate-bounce">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</section>
+<!-- Wood Divider -->
+<div class="wood-divider"></div>
+<!-- Collections Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+<div>
+<span class="font-label-caps text-label-caps text-tertiary tracking-widest uppercase">The 2024 Edit</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">Signature Collections</h2>
+</div>
+<a class="font-button text-button text-tertiary flex items-center gap-2 hover:translate-x-2 transition-transform" href="#">
+                View All <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="group relative overflow-hidden glass-card rounded-none transition-all duration-500 hover:-translate-y-2 neon-border-blue">
+<div class="aspect-[0.73] overflow-hidden">
+<img alt="Ladies Belly" class="w-full h-full object-cover grayscale-[0.3] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS227z5m8Ni7LqMkCXxu1q-yQkDx3u48KxJUSyY54DPFwjU-N1J6cw8c8oJpVDpDodfRutCwNOA8pbFs9wRCEhkRRx9-GAHLG5dp4qQJPAHIBZtFlFydlq_7HXDAtb9o8Sw_7EE8qNioy7V26JhVVBzMDruRT9sWVLL_NwVzVjj0_D-bSo4FnZ_ECKHtFwB_9WNPjHX1HKencL1SB81Mg0MTB6CK6Kfo5GkVew_ZWhiDzn-s75AFkoFNiCrGTVgdGr-v_UDAczWmM"/>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Ladies Belly</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Refined comfort for every step.</p>
+<div class="wood-divider mb-6 opacity-20"></div>
+<button class="text-tertiary font-button text-button flex items-center gap-2">
+                        Explore <span class="material-symbols-outlined">north_east</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative overflow-hidden glass-card rounded-none transition-all duration-500 hover:-translate-y-2 neon-border-blue">
+<div class="aspect-[0.73] overflow-hidden">
+<img alt="Wedding Sandals" class="w-full h-full object-cover grayscale-[0.3] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDRR6F93wnkwcwuPMu6cmPINyd7hrit7Hyy5-vKYxN9EPIXLXKNBobPbL42JpHydzldEimHfj9ISxRqAZhbSTCwlyRSh8oVRAMQDkKujeNG5Po6WXMqjWf4ZyydUKW2ULf50FDBeL6XmtaH-1yAx6LpjxVTPw90cn1MreVn5O3h88iasf0ey92VLBht0x5uh0yzzDa81XUeJhR2Qqlkla3EA6ERMYEmb18MMXSPHx4BYRjxgX38674GZJZTdITaetndyQYpI9MLUY"/>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Wedding Sandals</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Radiance for your special day.</p>
+<div class="wood-divider mb-6 opacity-20"></div>
+<button class="text-tertiary font-button text-button flex items-center gap-2">
+                        Explore <span class="material-symbols-outlined">north_east</span>
+</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative overflow-hidden glass-card rounded-none transition-all duration-500 hover:-translate-y-2 neon-border-blue">
+<div class="aspect-[0.73] overflow-hidden">
+<img alt="Party Wear" class="w-full h-full object-cover grayscale-[0.3] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnpWKVyWPmT7ri2Mbzzw57ZZ1QomnLmJgaoVH2C66iUuOITVb2OTnoMcN131yswtWdtWNOtbW5mnMm0zsPKL7DRHMhfIAhnYOsl3rCCeJBzSMN4xB8_jwrEPogGnryXczn7W3cu67-HrPmRKRkofgA0Vk4Z2wgwWetkHoyBe216d6lRGmrGDYu7VAe-yhfHeTbOTLeJiufAuxX12nsBrpdGbJdFkH7gvjuATlXYDoLWib0eIibVEdjeeYr-76g5Pc76vt6iDrV2HA"/>
+</div>
+<div class="p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Party Wear</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Elegance that steals the spotlight.</p>
+<div class="wood-divider mb-6 opacity-20"></div>
+<button class="text-tertiary font-button text-button flex items-center gap-2">
+                        Explore <span class="material-symbols-outlined">north_east</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Best Sellers Section -->
+<section class="py-24 bg-surface-dim">
+<div class="px-margin-desktop text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Curated Best Sellers</h2>
+<div class="w-24 h-1 bg-tertiary mx-auto mt-4"></div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-0 border-t border-white/5">
+<!-- Product 1 -->
+<div class="border-r border-b border-white/5 p-8 group transition-colors hover:bg-surface-container-high">
+<div class="aspect-square bg-primary-container mb-6 overflow-hidden relative">
+<div class="absolute top-4 left-4 bg-tertiary text-on-tertiary px-3 py-1 font-label-caps text-[10px] uppercase">Best Seller</div>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A pair of luxury high-end blue stiletto heels with minimalist design, sitting on a dark reflective surface with gold architectural accents in the background. High contrast fashion photography, dramatic lighting, dark luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRgL_nQY1jh60P8-em3dH1swg_G9i5xWNX7QpINng4gnQME__wRCxYTItCEcmfc-mBY6m4d7txfZo24lNGPXqNRq0m6gYSp6Q9AB-bcQkXtrA3CtcurAiOrfP2pnpwl4sX5kPwVl0dFAYrXwI68lkytXF8eha0j0PX0PDnbmgBMK4yemWQPyasEaYLdoyZLGuxolxH-r130kNhv91Q7U8e7jcIvqEBgbEH8QqueTPgTN6vgYBrSn_dojwvnJZDLPiHMKlqSHEIXOs"/>
+</div>
+<h4 class="font-label-caps text-on-surface">Midnight Azure Stiletto</h4>
+<p class="text-tertiary font-headline-md">₹4,999</p>
+</div>
+<!-- Product 2 -->
+<div class="border-r border-b border-white/5 p-8 group transition-colors hover:bg-surface-container-high">
+<div class="aspect-square bg-primary-container mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up shot of a luxury gold-embellished bridal sandal with intricate crystal work. The lighting is soft and warm, highlighting the metallic textures against a charcoal black backdrop. Elegant, sophisticated, and glamorous." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZfLsaE-DtzMyi7hbhE11WJ0n0vcoefHpS8x42U93Obc66MRdw9BznwNv36uP1S2JYo-g1F4gQ-vwboPK_eNA0C3TT7Pxe8S6uvzxYX3cJoHAbgyVqbpTkgDCDUJ881Mh9FpTiQ5YE2lSyyrwoAKFuvrrBnejmADfM668lGfr-zrFEI6FvWwMfnS-54mgZBCTZcS_iexKWPluhOfyebah84fJ_2Y4IqSaqsiq-C5sI3R61jpvrD-eUhd64MrRScnqR8Xz06rBi0-w"/>
+</div>
+<h4 class="font-label-caps text-on-surface">Ethereal Gold Bloom</h4>
+<p class="text-tertiary font-headline-md">₹6,499</p>
+</div>
+<!-- Product 3 -->
+<div class="border-r border-b border-white/5 p-8 group transition-colors hover:bg-surface-container-high">
+<div class="aspect-square bg-primary-container mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Sleek black leather pointed-toe belly shoes with a subtle gold logo buckle. The shoes are placed on a dark walnut wood surface with a soft neon blue glow emanating from the shadows. Minimalist, premium, and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGXMV1An6mgZQsEkY2oD_e3Zg6xtqDf1D2-0sKPo8XeILOm82MrJb-iBdssewIm2vVNlMWjuDlcsaZ67X0TQaD-F09vFGp7SYObsrfWfUzOMb04NWNESEzgWsjOO5yJrjSULzp_6o3-7wtuue4N9CnhannLmwJFAhJIg35LECqBZC0z_Z3ro_3aQvOnYmr-A3m8fDcVHP9ozQP2Vdk10BLua8snUIbkubutTkrLhuKBbqWfTcFGpQwZza9OFr4dU3YcqcsD-bG060"/>
+</div>
+<h4 class="font-label-caps text-on-surface">Onyx Sleek Belly</h4>
+<p class="text-tertiary font-headline-md">₹3,299</p>
+</div>
+<!-- Product 4 -->
+<div class="border-b border-white/5 p-8 group transition-colors hover:bg-surface-container-high">
+<div class="aspect-square bg-primary-container mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern geometric silver party heels with thin straps and a futuristic silhouette. The lighting features sharp neon blue streaks and reflections on a polished black glass floor. Avant-garde, high-tech luxury fashion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClv-aepKMN-7k9sr0NrKauak8H-jV4YpJKAbMwztdmpuMC21tF1bf9jAVlNokwEhXMn2byd0iLh9qe2jBwKaITA5ozuI5d4WwuHA9-dbxFopbnIC9McT_An6cNXuMZo9ft5clwT9gflbygze84fd8SGrzjV7lV5Cea3kPpAVEXZg5c0WYNivU46__R9ytXPpJY0AR1rXBDD6OBJhpmSsKKkbZTjRejanv0mFWRCVton8BPn1bK6x7zWqB8IdfQEHwT1_kHbK5ZeMk"/>
+</div>
+<h4 class="font-label-caps text-on-surface">Prism Silver Party</h4>
+<p class="text-tertiary font-headline-md">₹5,799</p>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-primary-container">
+<div class="text-center mb-20">
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase">The HorizonX Edge</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-4">Crafted for Excellence</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-base">
+<!-- Feature 1 -->
+<div class="glass-card p-10 group hover:bg-surface-container-highest transition-all">
+<div class="w-12 h-12 bg-tertiary/10 flex items-center justify-center mb-8 border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary">diamond</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Premium Quality</h3>
+<p class="font-body-md text-on-surface-variant">Using only the finest ethically sourced leathers and embellishments for lasting luxury.</p>
+</div>
+<!-- Feature 2 -->
+<div class="glass-card p-10 group hover:bg-surface-container-highest transition-all">
+<div class="w-12 h-12 bg-secondary-fixed-dim/10 flex items-center justify-center mb-8 border border-secondary-fixed-dim/20">
+<span class="material-symbols-outlined text-secondary-fixed-dim">draw</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Elegant Designs</h3>
+<p class="font-body-md text-on-surface-variant">Our aesthetic bridges the gap between traditional craftsmanship and digital-age silhouettes.</p>
+</div>
+<!-- Feature 3 -->
+<div class="glass-card p-10 group hover:bg-surface-container-highest transition-all">
+<div class="w-12 h-12 bg-tertiary/10 flex items-center justify-center mb-8 border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary">spa</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Comfortable Wear</h3>
+<p class="font-body-md text-on-surface-variant">Ergonomically engineered soles and padded insoles ensure style never compromises ease.</p>
+</div>
+<!-- Feature 4 -->
+<div class="glass-card p-10 group hover:bg-surface-container-highest transition-all">
+<div class="w-12 h-12 bg-secondary-fixed-dim/10 flex items-center justify-center mb-8 border border-secondary-fixed-dim/20">
+<span class="material-symbols-outlined text-secondary-fixed-dim">verified</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Marketplace Seller</h3>
+<p class="font-body-md text-on-surface-variant">Trusted partner on major platforms, ensuring verified authenticity with every purchase.</p>
+</div>
+<!-- Feature 5 -->
+<div class="glass-card p-10 group hover:bg-surface-container-highest transition-all">
+<div class="w-12 h-12 bg-tertiary/10 flex items-center justify-center mb-8 border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary">local_shipping</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Fast Delivery</h3>
+<p class="font-body-md text-on-surface-variant">Global logistics network providing seamless white-glove delivery to your doorstep.</p>
+</div>
+<!-- Feature 6 -->
+<div class="glass-card p-10 group hover:bg-surface-container-highest transition-all">
+<div class="w-12 h-12 bg-secondary-fixed-dim/10 flex items-center justify-center mb-8 border border-secondary-fixed-dim/20">
+<span class="material-symbols-outlined text-secondary-fixed-dim">sentiment_satisfied</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Customer Delight</h3>
+<p class="font-body-md text-on-surface-variant">Our dedicated concierge service is here to assist your every fashion need 24/7.</p>
+</div>
+</div>
+</section>
+<!-- Marketplace Trust -->
+<section class="py-16 bg-surface-container-lowest border-y border-white/5">
+<div class="px-margin-desktop flex flex-col md:flex-row items-center justify-center gap-16 opacity-50 grayscale hover:grayscale-0 transition-all duration-700">
+<div class="flex items-center gap-4">
+<span class="font-label-caps text-on-surface">Available on</span>
+<span class="font-headline-md text-on-surface italic font-bold">Amazon</span>
+</div>
+<div class="h-10 w-px bg-white/20 hidden md:block"></div>
+<div class="flex items-center gap-4">
+<span class="font-label-caps text-on-surface">Available on</span>
+<span class="font-headline-md text-on-surface italic font-bold text-secondary-fixed-dim">Flipkart</span>
+</div>
+<div class="h-10 w-px bg-white/20 hidden md:block"></div>
+<div class="flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-caps">100% Genuine Luxury</span>
+</div>
+</div>
+</section>
+<!-- Brand Story Section -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop bg-surface-container-low overflow-hidden relative">
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none">
+<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdfSCCac8u0XDPhLGqO7QlyqIS-JtoppG-rEqSs1b6aH-1rfwSnM12snVuddL88lmnsQ_9WgpOFaJwAOsEPsV2hbrEnd9jlpqKhiluszdw3JEEh9FNCmRvQPOg1NgTsIWHZw_Cz01Jx5cfVhh9wLCG53elZXCkrf1X9eqBzQv01MnDSxIUiEq4PkhfK3xwcsTuYlrRvIq1uWXmz324J99PLKWmTMxOCBsNZ08ey8w7-_QVdBeRQgs5mKWDZTimn152RgSCGatFzcA');"></div>
+</div>
+<div class="max-w-3xl relative z-10">
+<span class="font-label-caps text-tertiary uppercase mb-4 block">The Heritage</span>
+<h2 class="font-display-lg text-headline-lg text-on-surface mb-8">Crafting Tomorrow's Legacy</h2>
+<div class="wood-divider w-24 mb-10 opacity-60"></div>
+<div class="space-y-6 font-body-lg text-on-surface-variant leading-relaxed">
+<p>HorizonX was born from a singular vision: to redefine luxury footwear for the digital era without losing the soul of artisanal craftsmanship. Every pair is a statement of intent, merging the tactile richness of premium materials with the sharp, clean lines of futuristic architecture.</p>
+<p>Our journey began in the workshop, where traditional methods met a passion for technological advancement. Today, we stand at the intersection of heritage and horizon, creating footwear that isn't just worn—it's experienced.</p>
+</div>
+<div class="mt-12">
+<img alt="Brand Stamp" class="w-20 opacity-30 grayscale invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcpOWrYJP9I4B_EZabtczX8oUhfhRdsEewH8ZIJlYmuiT0ylFDCpKN0ther4VbANlgjDxhSJ8EqbrQwppOu_SELsUtVSb25PDSzMi0kNPGnbNcGC5DgZ_E5pabIj9kSFmN996QLPVX5Ea2OV2_pEtNGSTfH0XDE9DwUlCf1LKULTMWm3rr8W1n_FRuxIDD1vSCD3_kvJFWKCYOmCJ17Q21Y-swuewiIxXgXazEakCfAJpvalSc2rhKyqnPtwPqPoaMxLVfVU9pQ84"/>
+</div>
+</div>
+</section>
+<!-- Reviews Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-primary-container">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Client Impressions</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Review 1 -->
+<div class="glass-card p-8 relative">
+<span class="material-symbols-outlined text-tertiary/20 text-6xl absolute top-4 right-4">format_quote</span>
+<div class="flex gap-1 text-tertiary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-on-surface mb-8 italic">"The craftsmanship of the Wedding Sandals is unparalleled. I've never felt more confident and comfortable on such an important day."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center font-bold text-tertiary">AR</div>
+<div>
+<h4 class="font-label-caps text-on-surface">Ananya R.</h4>
+<span class="text-[10px] text-on-surface-variant uppercase">Verified Buyer</span>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="glass-card p-8 relative">
+<span class="material-symbols-outlined text-tertiary/20 text-6xl absolute top-4 right-4">format_quote</span>
+<div class="flex gap-1 text-tertiary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-on-surface mb-8 italic">"HorizonX belly shoes are my daily essential. They look like high-end art but feel like clouds. Exceptional quality."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center font-bold text-tertiary">SK</div>
+<div>
+<h4 class="font-label-caps text-on-surface">Sanya K.</h4>
+<span class="text-[10px] text-on-surface-variant uppercase">Verified Buyer</span>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="glass-card p-8 relative">
+<span class="material-symbols-outlined text-tertiary/20 text-6xl absolute top-4 right-4">format_quote</span>
+<div class="flex gap-1 text-tertiary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<p class="font-body-md text-on-surface mb-8 italic">"The party wear collection is stunning. The way the metallic straps catch the light is magical. Worth every rupee."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center font-bold text-tertiary">MP</div>
+<div>
+<h4 class="font-label-caps text-on-surface">Meera P.</h4>
+<span class="text-[10px] text-on-surface-variant uppercase">Verified Buyer</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-dim">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Let's Connect</h2>
+<p class="font-body-lg text-on-surface-variant mb-12">Whether you're looking for style advice or tracking an order, our concierge team is ready to assist.</p>
+<div class="space-y-8">
+<a class="flex items-center gap-6 group" href="#">
+<div class="w-14 h-14 glass-card flex items-center justify-center group-hover:border-secondary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed-dim">chat_bubble</span>
+</div>
+<div>
+<span class="font-label-caps text-on-surface-variant">WhatsApp Concierge</span>
+<p class="font-body-lg text-on-surface">+91 98765 43210</p>
+</div>
+</a>
+<a class="flex items-center gap-6 group" href="#">
+<div class="w-14 h-14 glass-card flex items-center justify-center group-hover:border-tertiary transition-colors">
+<span class="material-symbols-outlined text-tertiary">mail</span>
+</div>
+<div>
+<span class="font-label-caps text-on-surface-variant">Email Inquiries</span>
+<p class="font-body-lg text-on-surface">concierge@horizonx.luxury</p>
+</div>
+</a>
+</div>
+<div class="mt-16 flex gap-6">
+<a class="text-on-surface hover:text-secondary-fixed-dim transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-on-surface hover:text-secondary-fixed-dim transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-on-surface hover:text-secondary-fixed-dim transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+<div class="glass-card p-10">
+<form class="space-y-8">
+<div class="relative">
+<input class="w-full bg-transparent border-0 border-b border-white/20 py-4 focus:ring-0 focus:border-secondary-fixed-dim transition-all peer placeholder-transparent" placeholder="Full Name" type="text"/>
+<label class="absolute left-0 -top-4 text-label-caps text-on-surface-variant transition-all peer-placeholder-shown:text-body-md peer-placeholder-shown:top-4 peer-focus:-top-4 peer-focus:text-secondary-fixed-dim">Full Name</label>
+</div>
+<div class="relative">
+<input class="w-full bg-transparent border-0 border-b border-white/20 py-4 focus:ring-0 focus:border-secondary-fixed-dim transition-all peer placeholder-transparent" placeholder="Email Address" type="email"/>
+<label class="absolute left-0 -top-4 text-label-caps text-on-surface-variant transition-all peer-placeholder-shown:text-body-md peer-placeholder-shown:top-4 peer-focus:-top-4 peer-focus:text-secondary-fixed-dim">Email Address</label>
+</div>
+<div class="relative">
+<textarea class="w-full bg-transparent border-0 border-b border-white/20 py-4 focus:ring-0 focus:border-secondary-fixed-dim transition-all peer placeholder-transparent" placeholder="Message" rows="4"></textarea>
+<label class="absolute left-0 -top-4 text-label-caps text-on-surface-variant transition-all peer-placeholder-shown:text-body-md peer-placeholder-shown:top-4 peer-focus:-top-4 peer-focus:text-secondary-fixed-dim">Message</label>
+</div>
+<button class="w-full bg-tertiary text-on-tertiary font-button text-button py-4 uppercase gold-glow">Send Inquiry</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest py-margin-desktop px-margin-desktop w-full border-t border-tertiary-fixed-dim/20 flex flex-col items-center gap-base">
+<div class="font-headline-md text-headline-md text-on-surface mb-8">HORIZONX</div>
+<div class="flex flex-wrap justify-center gap-10 mb-12">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary-fixed transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary-fixed transition-colors" href="#">Shipping Info</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary-fixed transition-colors" href="#">Amazon Store</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary-fixed transition-colors" href="#">Flipkart Store</a>
+</div>
+<div class="wood-divider opacity-10 mb-8"></div>
+<p class="font-body-md text-body-md text-on-surface-variant/60 text-center uppercase tracking-widest">
+            © 2024 HORIZONX LUXURY FOOTWEAR. ALL RIGHTS RESERVED.
+        </p>
+</footer>
+<!-- Interactive Neon Float Effects -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none z-[-1] overflow-hidden">
+<div class="absolute w-[500px] h-[500px] rounded-full bg-secondary-fixed-dim/5 blur-[120px] -top-64 -left-64 animate-pulse"></div>
+<div class="absolute w-[500px] h-[500px] rounded-full bg-tertiary/5 blur-[120px] -bottom-64 -right-64 animate-pulse" style="animation-delay: 2s"></div>
+</div>
+<script>
+        // Smooth entrance animation observer
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-reveal');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            observer.observe(section);
+        });
+    </script>
+</body></html>

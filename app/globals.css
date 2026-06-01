@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  /* Cyber-Atelier Luxury Theme Colors */
+  --color-surface: #121414;
+  --color-surface-dim: #121414;
+  --color-surface-bright: #38393a;
+  --color-surface-container-lowest: #0c0f0f;
+  --color-surface-container-low: #1a1c1c;
+  --color-surface-container: #1e2020;
+  --color-surface-container-high: #282a2b;
+  --color-surface-container-highest: #333535;
+  --color-on-surface: #e2e2e2;
+  --color-on-surface-variant: #c4c7c7;
+  --color-inverse-surface: #e2e2e2;
+  --color-inverse-on-surface: #2f3131;
+  --color-outline: #8e9192;
+  --color-outline-variant: #444748;
+  --color-surface-tint: #c9c6c5;
+  --color-primary: #c9c6c5;
+  --color-on-primary: #313030;
+  --color-primary-container: #0a0a0a;
+  --color-on-primary-container: #7b7979;
+  --color-inverse-primary: #5f5e5e;
+  --color-secondary: #bdf4ff;
+  --color-on-secondary: #00363d;
+  --color-secondary-container: #00e3fd;
+  --color-on-secondary-container: #00616d;
+  --color-tertiary: #e9c349;
+  --color-on-tertiary: #3c2f00;
+  --color-tertiary-container: #0e0900;
+  --color-on-tertiary-container: #947600;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-primary-fixed: #e5e2e1;
+  --color-primary-fixed-dim: #c9c6c5;
+  --color-on-primary-fixed: #1c1b1b;
+  --color-on-primary-fixed-variant: #474646;
+  --color-secondary-fixed: #9cf0ff;
+  --color-secondary-fixed-dim: #00daf3;
+  --color-on-secondary-fixed: #001f24;
+  --color-on-secondary-fixed-variant: #004f58;
+  --color-tertiary-fixed: #ffe088;
+  --color-tertiary-fixed-dim: #e9c349;
+  --color-on-tertiary-fixed: #241a00;
+  --color-on-tertiary-fixed-variant: #574500;
+  --color-background: #0a0a0a;
+  --color-on-background: #e2e2e2;
+  --color-surface-variant: #333535;
+
+  /* Custom Spacings for Lookbook Editorial Grid */
+  --spacing-base: 8px;
+  --spacing-gutter: 24px;
+  --spacing-margin-desktop: 80px;
+  --spacing-margin-tablet: 40px;
+  --spacing-margin-mobile: 20px;
+  --spacing-container-max: 1440px;
+
+  /* Premium Custom Font Configurations */
+  --font-headline: var(--font-playfair), serif;
+  --font-body: var(--font-inter), sans-serif;
+}
+
+/* Base resets & custom scrollbar */
+:root {
+  background-color: #0a0a0a;
+  color: #e2e2e2;
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #282a2b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e9c349;
+}
+
+/* Custom premium UX helper classes */
+.glass-card {
+  background: rgba(17, 17, 17, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.neon-border-blue:hover {
+  border-color: #00E5FF;
+  box-shadow: 0 10px 30px -10px rgba(0, 229, 255, 0.45);
+  transform: translateY(-6px);
+}
+
+.gold-glow:hover {
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+}
+
+.wood-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #574500 20%, #574500 80%, transparent); 
+  width: 100%;
+  opacity: 0.45;
+}
+
+/* Reveal entrance animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Shimmer Animation for brand logo */
+@keyframes shimmer {
+  0% { filter: brightness(1) drop-shadow(0 0 10px rgba(0, 229, 255, 0.15)); }
+  50% { filter: brightness(1.25) drop-shadow(0 0 20px rgba(0, 229, 255, 0.5)); }
+  100% { filter: brightness(1) drop-shadow(0 0 10px rgba(0, 229, 255, 0.15)); }
+}
+
+.logo-shimmer {
+  animation: shimmer 5s ease-in-out infinite;
+}
+
+/* Ambient floating light */
+@keyframes ambient-float {
+  0% { transform: translate(-8%, -8%) scale(1); }
+  50% { transform: translate(8%, 8%) scale(1.15); }
+  100% { transform: translate(-8%, -8%) scale(1); }
+}
+
+.ambient-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.05) 0%, transparent 60%);
+  animation: ambient-float 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Floating particles styling */
+.particle-effect {
+  position: absolute;
+  background: #00E5FF;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(0.5px);
+}
+
+/* Scroll progress indicator line */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(to right, #00E5FF, #e9c349);
+  z-index: 100;
+  transition: width 0.1s ease-out;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .logo-shimmer, .ambient-glow, #scroll-progress {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
